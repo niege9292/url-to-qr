@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URL 链接转二维码</title>
+<meta name="description" content="把网址或文字变成静态二维码，在设备上生成 PNG、SVG、JPG 或 PDF。无需登录，也不需要后端。">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/qr-tool.css"><script defer src="assets/vendor/qrcode-generator-1.4.4.js"></script><script defer src="assets/qr-tool.js"></script>
+</head>
+<body><main>
+<header><a href="en/" hreflang="en">English</a>
+<h1>URL 链接转二维码</h1><p>把网址或文字变成静态二维码，在设备上生成 PNG、SVG、JPG 或 PDF。无需登录，也不需要后端。</p></header>
+<section id="qr-studio" data-lang="zh" aria-label="二维码编辑器">
+<div class="qr-controls">
+<fieldset class="qr-entry"><legend>二维码内容</legend>
+<div class="qr-tabs"><label><input type="radio" name="qr-mode" value="url" checked><span>网址</span></label>
+<label><input type="radio" name="qr-mode" value="text"><span>文本</span></label></div>
+<label class="qr-field" id="qr-source-label" for="qr-source">要打开的网址</label>
+<textarea id="qr-source" rows="2" maxlength="5000" spellcheck="false" autocapitalize="off" inputmode="url">https://example.com/</textarea>
+<small>用自己的内容替换示例，右侧预览会随之更新。</small>
+</fieldset>
+<fieldset><legend>外观</legend>
+<div class="qr-pair">
+<label class="qr-field">码点颜色<input id="qr-ink" type="color" value="#17251c"></label>
+<label class="qr-field">背景颜色<input id="qr-paper" type="color" value="#ffffff"></label>
+</div>
+<label class="qr-field" for="qr-logo">中心标志（可选）</label>
+<input id="qr-logo" type="file" accept="image/png,image/jpeg,image/webp">
+<small>PNG / JPEG / WebP · 4 MB</small>
+<button id="qr-clear-logo" class="qr-link" type="button" hidden>移除标志</button>
+<div class="qr-pair">
+<label class="qr-field">容错等级<select id="qr-correction"><option value="M">标准（M）</option><option value="Q">较高（Q）</option><option value="H">最高（H）</option></select></label>
+<label class="qr-field">导出大小<select id="qr-size"><option>300</option><option>512</option><option selected>1000</option><option>2000</option><option>3000</option></select></label>
+</div>
+</fieldset></div>
+<div class="qr-result"><div class="qr-result-head"><h2>实时预览</h2><small id="qr-dim"></small></div>
+<div class="qr-stage" id="qr-stage"><div id="qr-drawing"></div><p id="qr-placeholder" hidden>等待有效内容</p></div>
+<p class="qr-use" id="qr-destination" dir="auto"></p>
+<p class="qr-message" id="qr-status" role="status"></p>
+<div class="qr-export"><label class="qr-field">文件格式<select id="qr-format"><option>PNG</option><option>SVG</option><option>JPG</option><option>PDF</option></select></label>
+<button class="button primary" id="qr-export" type="button">下载 PNG</button></div>
+<button class="qr-link" id="qr-copy" type="button" hidden>复制二维码图片</button>
+<small>静态二维码永久有效，直接打开原网址。能否访问取决于原网址是否仍可用。导出保留标准的四码点留白，印刷前建议先实扫。</small></div></section>
+</main></body></html>

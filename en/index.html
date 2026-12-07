@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URL to QR Code Generator</title>
+<meta name="description" content="Create a static QR code for a URL or text and export PNG, SVG, JPG or PDF. Runs entirely in your browser with no backend.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/qr-tool.css"><script defer src="../assets/vendor/qrcode-generator-1.4.4.js"></script><script defer src="../assets/qr-tool.js"></script>
+</head>
+<body><main>
+<header><a href="../" hreflang="zh-CN">简体中文</a>
+<h1>URL to QR Code Generator</h1><p>Create a static QR code for a URL or text and export PNG, SVG, JPG or PDF. Runs entirely in your browser with no backend.</p></header>
+<section id="qr-studio" data-lang="en" aria-label="QR editor">
+<div class="qr-controls">
+<fieldset class="qr-entry"><legend>Code content</legend>
+<div class="qr-tabs"><label><input type="radio" name="qr-mode" value="url" checked><span>URL</span></label>
+<label><input type="radio" name="qr-mode" value="text"><span>Text</span></label></div>
+<label class="qr-field" id="qr-source-label" for="qr-source">Destination URL</label>
+<textarea id="qr-source" rows="2" maxlength="5000" spellcheck="false" autocapitalize="off" inputmode="url">https://example.com/</textarea>
+<small>Replace the example to update the preview as you type.</small>
+</fieldset>
+<fieldset><legend>Appearance</legend>
+<div class="qr-pair">
+<label class="qr-field">Ink color<input id="qr-ink" type="color" value="#17251c"></label>
+<label class="qr-field">Background<input id="qr-paper" type="color" value="#ffffff"></label>
+</div>
+<label class="qr-field" for="qr-logo">Center logo (optional)</label>
+<input id="qr-logo" type="file" accept="image/png,image/jpeg,image/webp">
+<small>PNG / JPEG / WebP · 4 MB</small>
+<button id="qr-clear-logo" class="qr-link" type="button" hidden>Remove logo</button>
+<div class="qr-pair">
+<label class="qr-field">Error correction<select id="qr-correction"><option value="M">Standard (M)</option><option value="Q">Higher (Q)</option><option value="H">Highest (H)</option></select></label>
+<label class="qr-field">Export size<select id="qr-size"><option>300</option><option>512</option><option selected>1000</option><option>2000</option><option>3000</option></select></label>
+</div>
+</fieldset></div>
+<div class="qr-result"><div class="qr-result-head"><h2>Live preview</h2><small id="qr-dim"></small></div>
+<div class="qr-stage" id="qr-stage"><div id="qr-drawing"></div><p id="qr-placeholder" hidden>Waiting for valid content</p></div>
+<p class="qr-use" id="qr-destination" dir="auto"></p>
+<p class="qr-message" id="qr-status" role="status"></p>
+<div class="qr-export"><label class="qr-field">File format<select id="qr-format"><option>PNG</option><option>SVG</option><option>JPG</option><option>PDF</option></select></label>
+<button class="button primary" id="qr-export" type="button">Download PNG</button></div>
+<button class="qr-link" id="qr-copy" type="button" hidden>Copy QR image</button>
+<small>Static QR codes never expire. A URL code works as long as the destination does. Exports keep a standard four-module quiet zone. Test the code before printing.</small></div></section>
+</main></body></html>
